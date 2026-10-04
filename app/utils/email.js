@@ -7,6 +7,7 @@ AWS.config.update({
 const ses = new AWS.SES();
 
 const sendEmail = async (toAddress, subject, body, fileBase64) => {
+  subject = String(subject).replace(/[\r\n]+/g, " ");
   let dataString =
     `From: communityalis@gmail.com\n` +
     `To: ${toAddress}\n` +

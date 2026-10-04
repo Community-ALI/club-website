@@ -2,10 +2,9 @@ import sendEmail from "@utils/email.js";
 
 export async function POST(request) {
   const body = await request.json();
-  const { email, subject, message } = body;
+  const message = String(body.message ?? "").slice(0, 5000);
   try {
-    console.log("Attempting to send email to", email);
-    sendEmail(email, subject, message);
+    sendEmail("communityalis@gmail.com", "Club Website Tech Support", message);
     const data = { message: "Email sent successfully" };
     return new Response(JSON.stringify(data), {
       headers: {

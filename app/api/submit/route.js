@@ -11,7 +11,14 @@ async function generatePDF(data) {
     }
   );
     const page = await browser.newPage();
-    // make the newpage look like the pdfComponent
+    // The HTML comes from the client: no scripts, and no network beyond Google Fonts
+    await page.setJavaScriptEnabled(false);
+    await page.setRequestInterception(true);
+    page.on("request", (req) => {
+        const host = new URL(req.url()).hostname;
+        const allowed = req.url().startsWith("https://") && (host === "fonts.googleapis.com" || host === "fonts.gstatic.com");
+        allowed ? req.continue() : req.abort();
+    });
 
     await page.setContent(data);
 
