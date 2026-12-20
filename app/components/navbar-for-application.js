@@ -3,6 +3,7 @@ import React, { Component, useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 import { getToken, setToken } from "../components/getToken";
 
 const NavItem = ({ text, onClick, closeMenu, href }) => (
@@ -101,7 +102,7 @@ export default function NavbarForApplication() {
             />
           </div>
 
-          <a
+          <Link
             className="hover:text-orange text-[white]
            hover:border-orange ease-in-out duration-300
            bg-opacity-0 font-[700]"
@@ -115,7 +116,7 @@ export default function NavbarForApplication() {
             }}
           >
             {loggedIn ? "Sign Out" : "Sign In"}
-          </a>
+          </Link>
         </nav>
       ) : (
         <nav className="bg-darkBlue h-[100px] xlg:h-[90px] lg:h-[80px] flex justify-between items-center relative px-[40px] xlg:px-[20px]">
@@ -143,7 +144,7 @@ export default function NavbarForApplication() {
                 setLoggedIn(false);
               }}
             >
-              <a href="/#signIn">{loggedIn ? "Sign Out" : "Sign In"}</a>
+              <Link href="/#signIn">{loggedIn ? "Sign Out" : "Sign In"}</Link>
             </li>
           </ul>
         </nav>

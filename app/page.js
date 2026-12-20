@@ -47,7 +47,8 @@ export default function LandingPage() {
       <Navbar setCurrentPage={handlePageChange} />
       <Title></Title>
       <main className="flex-grow">
-        {currentPage === "home" && <Home />}
+        {/* Client-side hash navigation fires no hashchange, so links inside Home set the tab directly */}
+        {currentPage === "home" && <Home showTab={setCurrentPage} />}
         {currentPage === "signIn" && <SignIn setCurrentPage={handlePageChange} />}
         {currentPage === "createAccount" && <CreateAccount setCurrentPage={handlePageChange} />}
         {currentPage === "contact" && <ContactInfo />}

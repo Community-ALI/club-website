@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import MainButton from "../components/main-button";
 import SectionTitle from "../components/section-title";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -7,7 +8,7 @@ import { faCirclePlus } from "@fortawesome/free-solid-svg-icons";
 import { faRotate } from "@fortawesome/free-solid-svg-icons";
 import { getToken } from "../components/getToken";
 
-function Overlay({ onClose }) {
+function Overlay({ onClose, showTab }) {
   const handleOverlayClose = () => {
     onClose();
   };
@@ -43,7 +44,7 @@ function Overlay({ onClose }) {
           Select the Status of Your Club
         </h2>
         <div className="flex items-center justify-center mt-5 gap-5 animate-hamburgerFade">
-          <a href="/club-application">
+          <Link href="/club-application">
             <div className="flex flex-col hover:bg-veryLightGray p-5 sm:p-4 xsm:p-3 cursor-pointer rounded-md duration-200 ease-in">
               <FontAwesomeIcon
                 icon={faCirclePlus}
@@ -53,8 +54,8 @@ function Overlay({ onClose }) {
                 Brand New Club
               </p>
             </div>
-          </a>
-          <a href="/#signIn">
+          </Link>
+          <Link href="/#signIn" onClick={() => showTab("signIn")}>
             <div className="flex flex-col hover:bg-veryLightGray p-5 sm:p-4 xsm:p-3 cursor-pointer rounded-md duration-200 ease-in">
               <FontAwesomeIcon
                 icon={faRotate}
@@ -64,9 +65,9 @@ function Overlay({ onClose }) {
                 Returning Club
               </p>
             </div>
-          </a>
+          </Link>
         </div>
-        <a href="/#contact">
+        <Link href="/#contact" onClick={() => showTab("contact")}>
           <p
             className="text-center font-[Nunito] text-[14px] lg:text-[13px] text-lightBlue 
         underline underline-offset-4 mt-8 lg:mt-[45px] sm:mt-[40px] xsm:mt-[35px] cursor-pointer
@@ -74,14 +75,14 @@ function Overlay({ onClose }) {
           >
             Not sure? Click here for contact info.
           </p>
-        </a>
+        </Link>
       </div>
     </>
   );
   }
 }
 
-export default function Home() {
+export default function Home({ showTab }) {
   const [isOverlayVisible, setOverlayVisible] = useState(false);
   const handleStartApplicationClick = () => {
     setOverlayVisible(true);
@@ -114,7 +115,7 @@ export default function Home() {
         </a>
       </div>
 
-      {isOverlayVisible && <Overlay onClose={handleCloseOverlay} />}
+      {isOverlayVisible && <Overlay onClose={handleCloseOverlay} showTab={showTab} />}
     </div>
   );
 }
